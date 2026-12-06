@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b12"><meta name="description" content="EDIT AI PRO — mobile video editor">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/styles.css">
+<title>EDIT AI PRO</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">✦</span><span>EDIT AI <b>PRO</b><small>CREATE WITHOUT LIMITS</small></span></a><button id="installBtn" class="ghost-btn" hidden>Install app</button><span class="online-pill"><i></i> READY</span></header>
+<main>
+<section class="hero"><div><p class="eyebrow">YOUR CREATIVE STUDIO</p><h1>Make every frame<br><em>feel cinematic.</em></h1><p class="sub">Edit reels, anime clips and stories — right on your phone.</p></div><div class="hero-orb">✦</div></section>
+<section class="workspace">
+<div class="section-head"><div><p class="eyebrow">01 / IMPORT</p><h2>Your project</h2></div><span id="fileMeta" class="muted">No video selected</span></div>
+<label class="dropzone" id="dropzone"><input id="videoInput" type="file" accept="video/*" hidden><span class="upload-icon">↑</span><b>Choose a video</b><span>Tap to upload from your device</span><small>MP4 · WebM · MOV (browser support varies)</small></label>
+<div id="editor" class="editor hidden">
+<div class="preview-wrap"><canvas id="previewCanvas" width="720" height="405"></canvas><video id="sourceVideo" playsinline muted hidden></video><div class="preview-overlay"><span id="previewStatus">PREVIEW</span><button id="playBtn" class="play-btn" aria-label="Play">▶</button></div></div>
+<div class="transport"><span id="currentTime">00:00</span><input id="seekBar" type="range" min="0" max="100" value="0"><span id="duration">00:00</span></div>
+<div class="control-row"><button id="playPause" class="primary-btn">▶ Play</button><button id="resetBtn" class="secondary-btn">Reset</button><button id="newVideoBtn" class="secondary-btn">Change video</button></div>
+<div class="tool-grid">
+<div class="tool-card"><label for="startRange">Trim start <b id="startLabel">0.0s</b></label><input id="startRange" type="range" min="0" max="100" value="0" step=".1"></div>
+<div class="tool-card"><label for="endRange">Trim end <b id="endLabel">0.0s</b></label><input id="endRange" type="range" min="0" max="100" value="100" step=".1"></div>
+<div class="tool-card"><label for="speedSelect">Playback speed</label><select id="speedSelect"><option value=".5">0.5× Slow</option><option value=".75">0.75×</option><option value="1" selected>1× Normal</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2× Velocity</option></select></div>
+<div class="tool-card"><label for="filterSelect">Visual style</label><select id="filterSelect"><option value="none">Original</option><option value="cinematic">Cinematic</option><option value="anime">Anime Pop</option><option value="mono">Black & White</option><option value="warm">Warm Film</option><option value="dream">Dream Glow</option></select></div>
+<div class="tool-card full"><label for="brightnessRange">Brightness <b id="brightnessLabel">100%</b></label><input id="brightnessRange" type="range" min="50" max="150" value="100"></div>
+</div>
+<div class="export-row"><div><b>Export your edit</b><small>Renders your selected trim, speed and look in real time.</small></div><button id="exportBtn" class="export-btn">Export video ↗</button></div>
+<div id="exportProgress" class="progress-wrap hidden"><div class="progress-track"><span id="progressFill"></span></div><small id="progressText">Preparing export…</small></div>
+</div>
+</section>
+<section class="assistant">
+<div class="section-head"><div><p class="eyebrow">02 / CREATIVE COPILOT</p><h2>AI Assistant</h2></div><span class="ai-tag">✦ EDIT AI</span></div>
+<div class="chat-panel"><div class="assistant-message"><span class="bot-avatar">✦</span><div><b>EDIT AI Assistant</b><p id="assistantWelcome">Hey! Upload a clip and tell me the vibe — anime, velocity, cinematic or reels. I’ll guide your edit.</p></div></div><div id="chatMessages" class="chat-messages"></div><div class="prompt-chips"><button data-prompt="Give me a cinematic look">Cinematic look</button><button data-prompt="Suggest an anime edit">Anime edit</button><button data-prompt="Help me make a velocity edit">Velocity edit</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask how to edit your video…" autocomplete="off"><button type="submit" aria-label="Send">↑</button></form><small class="disclaimer">Assistant runs locally in this first version. No video is uploaded to a server.</small></div>
+</section>
+</main>
+<footer><span>EDIT AI PRO</span><span>Made for creators · v1.0</span></footer>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/app.js"></script>
+</body></html>
